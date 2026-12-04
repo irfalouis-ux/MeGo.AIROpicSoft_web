@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* GO.AISoFT Design System v1.0
+   Clean Tech x Futuristic AI */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 1. RAW BRAND TOKENS */
+@theme {
+  --color-navy-950: #090b1f;
+  --color-navy-900: #0d1130;
+  --color-navy-800: #151a45;
+  --color-navy-700: #222a63;
+
+  --color-neon-blue: #4f6bff; 
+  --color-neon-violet: #7c5cff;
+  --color-neon-purple: #a855f7;
+
+  --color-ice-100: #e8ecff;
+  --color-ice-300: #a9b4e0;
+
+  --background-image-brand: linear-gradient(
+    90deg,
+    #4f6bff 0%,
+    #7c5cff 50%,
+    #a855f7 100%
+  );
+
+  /* Typography scale */
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.05;
+
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 1.1;
+
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.15;
+
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.25;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+}
+
+/* 2. SEMANTIC TOKENS + FONTS */
+@theme inline {
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), Impact, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+}
+
+/* 3. LIGHT MODE */
+:root {
+  color-scheme: light;
+
+  --bg: #f7f8ff;
+  --surface: #ffffff;
+  --border: #d9deff;
+
+  --text: #0d1130;
+  --text-muted: #4a5280;
+
+  --primary: #4f46e5;
+  --accent: #9333ea;
+}
+
+/* 4. DARK MODE */
+.dark {
+  color-scheme: dark;
+
+  --bg: var(--color-navy-950);
+  --surface: var(--color-navy-900);
+  --border: var(--color-navy-700);
+
+  --text: var(--color-ice-100);
+  --text-muted: var(--color-ice-300);
+
+  --primary: var(--color-neon-blue);
+  --accent: var(--color-neon-purple);
+}
+
+/* 5. BASE STYLES */
+@layer base {
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: #fff;
+  }
+}
